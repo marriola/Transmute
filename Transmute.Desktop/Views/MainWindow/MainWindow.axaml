@@ -228,7 +228,14 @@
         </StackPanel>
 
         <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*" RowDefinitions="*,auto,auto">
-            <Grid Name="LayoutGrid" ColumnDefinitions="4*,0,2*,0,2*" Grid.Row="0" Grid.Column="0" Margin="10 0 10 0">
+            <Grid Name="LayoutGrid" Grid.Row="0" Grid.Column="0" Margin="10 0 10 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*" MinWidth="5" />
+                    <ColumnDefinition Width="0" />
+                    <ColumnDefinition Width="2*" MinWidth="5" />
+                    <ColumnDefinition Width="0" />
+                    <ColumnDefinition Width="2*" MinWidth="5" />
+                </Grid.ColumnDefinitions>
                 <uc:RulesPane Grid.Column="0" Name="RulesPane" DataContext="{Binding RulesPaneViewModel}" />
                 <GridSplitter Grid.Column="1" DragStarted="RulesPaneSplitter_DragStarted" DragCompleted="RulesPaneSplitter_DragCompleted"/>
                 <uc:InputPane Grid.Column="2" Name="InputPane" DataContext="{Binding InputPaneViewModel}" />

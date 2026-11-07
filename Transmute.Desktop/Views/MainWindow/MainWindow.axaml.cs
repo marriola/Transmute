@@ -97,11 +97,6 @@ namespace Transmute.Desktop.Views
         {
             base.OnOpened(e);
 
-            RulesPaneColumn.MinWidth = RulesPane.TabStrip.Items.OfType<TabStripItem>().Max(t => t.DesiredSize.Width);
-            InputPaneColumn.MinWidth = InputPane.TabStrip.Items.OfType<TabStripItem>().Max(t => t.DesiredSize.Width);
-            OutputPaneColumn.MinWidth = OutputPane.TabStrip.Items.OfType<TabStripItem>().Max(t => t.DesiredSize.Width);
-
-            MinWidth = RulesPaneColumn.MinWidth + InputPaneColumn.MinWidth + OutputPaneColumn.MinWidth;
             SizeChanged += Window_SizeChanged;
         }
 
