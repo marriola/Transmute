@@ -2,8 +2,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Transmute.Desktop.App"
              xmlns:local="using:Transmute.Desktop"
-             xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
-             xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
              RequestedThemeVariant="Default"
              Name="Transmute">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
@@ -51,6 +49,8 @@
 		<NativeMenu>
             <NativeMenuItem Header="About _Transmute" Click="AboutTransmute_Clicked" />
             <NativeMenuItem Header="About _Avalonia" Click="AboutAvalonia_Clicked" />
+            <NativeMenuItemSeparator Header="-" />
+            <NativeMenuItem Header="_Settings…" Click="OpenSettings_Clicked" Gesture="Cmd+," />
         </NativeMenu>
     </NativeMenu.Menu>
 </Application>

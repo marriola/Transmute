@@ -80,6 +80,7 @@
 
         <KeyBinding Command="{Binding #Window.GoBack}" Gesture="{OnPlatform Alt+Left, macOS=Cmd+OemOpenBrackets}" />
         <KeyBinding Command="{Binding #Window.GoForward}" Gesture="{OnPlatform Alt+Right, macOS=Cmd+OemCloseBrackets}" />
+		<KeyBinding Command="{Binding #RulesPane.FocusNavigationList}" Gesture="{OnPlatform Ctrl+L, macOS=Cmd+L}" />
 
         <KeyBinding Command="{Binding #Window.PromptLine}" Gesture="{OnPlatform Ctrl+G, macOS=Cmd+G}" />
         <KeyBinding Command="{Binding #Window.JumpTo}" Gesture="F12" />
@@ -91,11 +92,8 @@
         <KeyBinding Command="{Binding #Window.SelectOutputTab}" CommandParameter="0" Gesture="Alt+Shift+R" />
         <KeyBinding Command="{Binding #Window.SelectOutputTab}" CommandParameter="1" Gesture="Alt+C" />
 
+        <KeyBinding Command="{Binding #Window.OpenSettings}" Gesture="{OnPlatform Windows=Alt+\,, Linux=Alt+\,}" />
         <KeyBinding Command="{Binding #Window.OpenHelp}" Gesture="F1" />
-
-		<KeyBinding Command="{Binding #RulesPane.FocusNavigationList}" Gesture="{OnPlatform Ctrl+L, macOS=Cmd+L}" />
-        <KeyBinding Command="{Binding #Window.Minimize}" Gesture="{OnPlatform macOS=Cmd+M}" />
-        <KeyBinding Command="{Binding #Window.FullScreen}" Gesture="{OnPlatform macOS=Cmd+Shift+F}" />
     </Window.KeyBindings>
 
     <NativeMenu.Menu>
@@ -127,29 +125,12 @@
 				    <NativeMenuItem Header="Go to Rule _Line…" Command="{Binding #Window.PromptLine}" Gesture="Cmd+G" />
                 </NativeMenu>
             </NativeMenuItem>
-            <NativeMenuItem Header="_Options">
+            <NativeMenuItem Header="Window">
                 <NativeMenu>
-                    <NativeMenuItem Header="_Fonts…" Command="{Binding #Window.OpenFonts}" />
-                    <NativeMenuItem Header="_Theme">
-						<NativeMenu>
-					        <NativeMenuItem Header="_System default" ToggleType="Radio" IsChecked="{Binding MenuViewModel.SystemDefaultThemeSelected}" Command="{Binding #Window.ToggleTheme}" CommandParameter="Default" />
-					        <NativeMenuItem Header="_Light" ToggleType="Radio" IsChecked="{Binding MenuViewModel.LightThemeSelected}" Command="{Binding #Window.ToggleTheme}" CommandParameter="Light" />
-					        <NativeMenuItem Header="_Dark" ToggleType="Radio" IsChecked="{Binding MenuViewModel.DarkThemeSelected}" Command="{Binding #Window.ToggleTheme}" CommandParameter="Dark" />
-                        </NativeMenu>
-                    </NativeMenuItem>
-                    <NativeMenuItemSeparator Header="-" />
-                    <NativeMenuItem Header="IPA (SIL) keyboard layout _fix" ToggleType="CheckBox" IsChecked="{Binding RulesPaneViewModel.IpaFix}" Command="{Binding #Window.ToggleFix}" />
-                    <NativeMenuItem Header="Show Horizontal _Scroll Bar" ToggleType="CheckBox" IsChecked="{Binding Configuration.ShowHorizontalScrollbar}" Command="{Binding #Window.ToggleHorizontalScrollbar}" />
-                    <NativeMenuItem Header="_Word Wrap" ToggleType="CheckBox" IsChecked="{Binding Configuration.WordWrap}" Command="{Binding #Window.ToggleWordWrap}" />
-                    <NativeMenuItemSeparator Header="-" />
-                    <NativeMenuItem Header="_Change Marker">
-                        <NativeMenu>
-				            <NativeMenuItem Header="_None" ToggleType="Radio" IsChecked="{Binding MenuViewModel.NoChangeMarkerSelected}" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.NoChangeMarker}" />
-				            <NativeMenuItem Header="_Underline" ToggleType="Radio" IsChecked="{Binding MenuViewModel.UnderlineChangeMarkerSelected}" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.UnderlineChangeMarker}" />
-				            <NativeMenuItem Header="_Double Underline" ToggleType="Radio" IsChecked="{Binding MenuViewModel.DoubleUnderlineChangeMarkerSelected}" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.DoubleUnderlineChangeMarker}" />
-				            <NativeMenuItem Header="_Caret" ToggleType="Radio" IsChecked="{Binding MenuViewModel.CaretChangeMarkerSelected}" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.CaretChangeMarker}" />
-                        </NativeMenu>
-                    </NativeMenuItem>
+                    <NativeMenuItem Header="Minimize" Command="{Binding #Window.Minimize}" Gesture="Cmd+M" />
+                    <NativeMenuItem Header="Fill" Command="{Binding #Window.FillScreen}" Gesture="Ctrl+Cmd+F" />
+                    <NativeMenuItem Header="Center" Command="{Binding #Window.CenterScreen}" Gesture="Ctrl+Cmd+C" />
+                    <NativeMenuItem Header="Full Screen" Command="{Binding #Window.FullScreen}" Gesture="Cmd+Shift+F" />
                 </NativeMenu>
             </NativeMenuItem>
             <NativeMenuItem Header="_Help">
@@ -189,25 +170,8 @@
                 <MenuItem Header="Apply _Rules" Command="{Binding #Window.ApplyRules}" InputGesture="F5" />
                 <MenuItem Header="_Go to Definition/Changes" Command="{Binding #Window.JumpTo}" InputGesture="F12" />
 				<MenuItem Header="Go to Rule _Line…" Command="{Binding #Window.PromptLine}" InputGesture="Ctrl+G" />
-            </MenuItem>
-            <MenuItem Header="_Options">
-                <MenuItem Header="_Fonts…" Command="{Binding #Window.OpenFonts}" />
-                <MenuItem Header="_Theme">
-					<MenuItem Name="rdoSystemDefaultTheme" GroupName="Theme" Header="_System default" ToggleType="Radio" IsChecked="{Binding MenuViewModel.SystemDefaultThemeSelected}" Command="{Binding #Window.ToggleTheme}" CommandParameter="Default" />
-					<MenuItem Name="rdoLightTheme" GroupName="Theme" Header="_Light" ToggleType="Radio" IsChecked="{Binding MenuViewModel.LightThemeSelected}" Command="{Binding #Window.ToggleTheme}" CommandParameter="Light" />
-					<MenuItem Name="rdoDarkTheme" GroupName="Theme" Header="_Dark" ToggleType="Radio" IsChecked="{Binding MenuViewModel.DarkThemeSelected}" Command="{Binding #Window.ToggleTheme}" CommandParameter="Dark" />
-                </MenuItem>
                 <Separator />
-                <MenuItem Header="IPA (SIL) keyboard layout _fix" ToggleType="CheckBox" IsChecked="{Binding RulesPaneViewModel.IpaFix}" Command="{Binding #Window.ToggleFix}" Name="IpaSilFix" />
-                <MenuItem Header="_Word Wrap" ToggleType="CheckBox" IsChecked="{Binding Configuration.WordWrap}" Command="{Binding #Window.ToggleWordWrap}" />
-                <Separator />
-                <MenuItem Header="_Change Marker">
-					<MenuItem Header="_None" Name="rdoNoChangeMarker" GroupName="ChangeMarker" ToggleType="Radio" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.NoChangeMarker}" />
-					<MenuItem Header="_Underline" Name="rdoUnderlineChangeMarker" GroupName="ChangeMarker" ToggleType="Radio" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.UnderlineChangeMarker}" />
-					<MenuItem Header="_Double Underline" Name="rdoDoubleUnderlineChangeMarker" GroupName="ChangeMarker" ToggleType="Radio" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.DoubleUnderlineChangeMarker}" />
-					<MenuItem Header="_Caret" Name="rdoCaretChangeMarker" GroupName="ChangeMarker" ToggleType="Radio" Command="{Binding #Window.ToggleChangeMarker}" CommandParameter="{Binding MenuViewModel.CaretChangeMarker}" />
-                </MenuItem>
-                <MenuItem Header="Show Horizontal _Scrollbar" ToggleType="CheckBox" IsChecked="{Binding Configuration.ShowHorizontalScrollbar}" Command="{Binding #Window.ToggleHorizontalScrollbar}" />
+                <MenuItem Header="Preferences…" Command="{Binding #Window.OpenSettings}" InputGesture="Alt+," />
             </MenuItem>
             <MenuItem Header="_Help">
                 <MenuItem Header="_Help" Click="Help_Clicked" InputGesture="F1" />

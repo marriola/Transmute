@@ -162,6 +162,11 @@ namespace Transmute.Desktop.Views
             await RulesPane.PromptLine();
         }
 
+        public async Task OpenSettings()
+        {
+            await new SettingsDialog().ShowDialog(this);
+        }
+
         public void JumpTo()
         {
             if (_focusedEditor == RulesPane.Rules)
@@ -267,50 +272,6 @@ namespace Transmute.Desktop.Views
             await OutputPane.SaveOutputLexicon();
         }
 
-        public async Task OpenFonts()
-        {
-            var win = new FontDialog();
-
-            win.RulesFont.SelectedValue = RulesPane.Rules.FontFamily;
-            win.RulesFontSize.SelectedValue = (int)RulesPane.Rules.FontSize;
-            win.LexiconFont.SelectedValue = InputPane.InputLexicon.FontFamily;
-            win.LexiconFontSize.SelectedValue = (int)InputPane.InputLexicon.FontSize;
-            win.GridFont.SelectedValue = RulesPane.TransitionTableGrid.FontFamily;
-            win.GridFontSize.SelectedValue = RulesPane.TransitionTableGrid.FontSize;
-
-            var (rulesFont, rulesFontSize, lexiconFont, lexiconFontSize, gridFont, gridFontSize) = await win.ShowDialog<(FontFamily, int, FontFamily, int, FontFamily, int)>(this);
-
-            if (rulesFont != null)
-            {
-                RulesPane.Rules.FontFamily = rulesFont;
-                RulesPane.Rules.FontSize = rulesFontSize;
-
-                _configurationService.Configuration.RulesFontFamily = rulesFont.Name;
-                _configurationService.Configuration.RulesFontSize = rulesFontSize;
-            }
-
-            if (lexiconFont != null)
-            {
-                InputPane.InputLexicon.FontFamily = lexiconFont;
-                InputPane.InputLexicon.FontSize = lexiconFontSize;
-                OutputPane.OutputLexicon.FontFamily = lexiconFont;
-                OutputPane.OutputLexicon.FontSize = lexiconFontSize;
-
-                _configurationService.Configuration.LexiconFontFamily = lexiconFont.Name;
-                _configurationService.Configuration.LexiconFontSize = lexiconFontSize;
-            }
-
-            if (gridFont != null)
-            {
-                RulesPane.TransitionTableGrid.FontFamily = gridFont;
-                RulesPane.TransitionTableGrid.FontSize = gridFontSize;
-                OutputPane.LexiconChangesGrid.FontFamily = gridFont;
-                OutputPane.LexiconChangesGrid.FontSize = gridFontSize;
-                _configurationService.Configuration.GridFontFamily = gridFont.Name;
-                _configurationService.Configuration.GridFontSize = gridFontSize;
-            }
-        }
-
         public async Task ToggleChangeMarker(ChangeMarker changeMarker)
         {
             _configurationService.Configuration.ChangeMarker = changeMarker;
@@ -348,6 +309,28 @@ namespace Transmute.Desktop.Views
         public void Minimize()
         {
             WindowState = WindowState.Minimized;
+        }
+
+        public void FillScreen()
+        {
+            WindowState = WindowState == WindowState.Maximized
+                ? WindowState.Normal
+                : WindowState.Maximized;
+        }
+
+        public async Task CenterScreen()
+        {
+            if (WindowState != WindowState.Normal)
+            {
+                WindowState = WindowState.Normal;
+                await Task.Delay(100);
+            }
+
+            var screenSize = Screens.Primary.Bounds.Size;
+            var center = (screenSize.Width / 2, screenSize.Height / 2);
+            var topLeft = (center.Item1 - Width / 2, center.Item2 - Height / 2);
+
+            Position = new PixelPoint((int)topLeft.Item1, (int)topLeft.Item2);
         }
 
         public void FullScreen()
@@ -413,25 +396,6 @@ namespace Transmute.Desktop.Views
             {
                 _configurationService.ChangeTheme(_configurationService.Configuration.ThemeVariant);
                 SetHorizontalScrollBarVisibility();
-
-                switch (_configurationService.Configuration.ChangeMarker ?? ChangeMarker.UnderlineChangeMarker)
-                {
-                    case ChangeMarker.NoChangeMarker:
-                        rdoNoChangeMarker.IsChecked = true;
-                        break;
-
-                    case ChangeMarker.UnderlineChangeMarker:
-                        rdoUnderlineChangeMarker.IsChecked = true;
-                        break;
-
-                    case ChangeMarker.DoubleUnderlineChangeMarker:
-                        rdoDoubleUnderlineChangeMarker.IsChecked = true;
-                        break;
-
-                    case ChangeMarker.CaretChangeMarker:
-                        rdoCaretChangeMarker.IsChecked = true;
-                        break;
-                }
             }
 
             if ((_inputScroll = InputPane?.InputLexicon?.GetVisualDescendants()?.OfType<ScrollViewer>()?.FirstOrDefault()!) is null)

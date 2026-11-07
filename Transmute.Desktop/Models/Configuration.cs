@@ -62,7 +62,7 @@ namespace Transmute.Desktop.Models
         /// <summary>
         /// Change marker
         /// </summary>
-        public ChangeMarker? ChangeMarker { get; set; }
+        public ChangeMarker? ChangeMarker { get; set; } = Models.ChangeMarker.UnderlineChangeMarker;
 
         /// <summary>
         /// The current file picker directory

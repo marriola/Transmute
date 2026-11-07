@@ -13,6 +13,8 @@ using MsBox.Avalonia.Base;
 using MsBox.Avalonia.Dto;
 using MsBox.Avalonia.Models;
 using System;
+using System.Linq;
+using System.Reflection;
 using Transmute.Desktop.Extensions;
 using Transmute.Desktop.Services;
 using Transmute.Desktop.ViewModels;
@@ -24,11 +26,15 @@ namespace Transmute.Desktop
     {
         public static new App Current => Application.Current as App;
 
+        public Window ActiveWindow => (ApplicationLifetime as IClassicDesktopStyleApplicationLifetime).Windows.FirstOrDefault(w => w.IsActive);
+
         public IServiceProvider? Services { get; private set; } = null;
 
         public bool IsShuttingDown { get; private set; }
 
         private ConfigurationService _configurationService;
+
+        private SettingsDialog? _settingsDialog = null;
 
         public override void Initialize()
         {
@@ -108,24 +114,44 @@ namespace Transmute.Desktop
             AboutAvalonia();
         }
 
-        internal static void AboutTransmute()
+        public async void OpenSettings_Clicked(object? sender, EventArgs e)
         {
-            if (App.Current.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
+            if (Current._settingsDialog != null
+                || Current.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop
+                || desktop.MainWindow is not Window mainWindow)
             {
                 return;
             }
 
-            App.GetDialogWithURL("Transmute", $"Transmute v0.2\n{Help.License}", "https://github.com/marriola/Transmute").ShowWindowDialogAsync(desktop.MainWindow);
+            Current._settingsDialog = new SettingsDialog();
+            await Current._settingsDialog.ShowDialog(Current.ActiveWindow);
+            Current._settingsDialog = null;
+        }
+
+        internal static void AboutTransmute()
+        {
+            if (Current.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop
+                || desktop.MainWindow is not Window mainWindow)
+            {
+                return;
+            }
+
+            var version = Assembly.GetExecutingAssembly().GetName().Version;
+
+            App.GetDialogWithURL(
+                "Transmute", $"Transmute {version.ToString(2)}\n{Help.License}",
+                "https://github.com/marriola/Transmute"
+            ).ShowWindowDialogAsync(Current.ActiveWindow);
         }
 
         internal static void AboutAvalonia()
         {
-            if (App.Current.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
+            if (Current.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
             {
                 return;
             }
 
-            new Avalonia.Dialogs.AboutAvaloniaDialog().ShowDialog(desktop.MainWindow);
+            new Avalonia.Dialogs.AboutAvaloniaDialog().ShowDialog(Current.ActiveWindow);
         }
 
         internal static IMsBox<string> GetDialogWithURL(string name, string message, string url)
@@ -141,10 +167,6 @@ namespace Transmute.Desktop
                     Action = () => Utilities.OpenWebPage(url)
                 }
             });
-        }
-
-        private void NativeMenuItem_Click(object? sender, EventArgs e)
-        {
         }
 
         //private void DisableAvaloniaDataAnnotationValidation()
