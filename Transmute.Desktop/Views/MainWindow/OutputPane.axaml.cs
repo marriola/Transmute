@@ -4,6 +4,7 @@
 // License:     MIT
 
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
@@ -34,6 +35,18 @@ public partial class OutputPane : UserControl
     }
 
     public OutputPaneViewModel ViewModel => (OutputPaneViewModel)DataContext;
+
+    public void BeginSearch()
+    {
+        SearchFlyout.IsReplaceMode = false;
+        FlyoutBase.ShowAttachedFlyout(OutputLexicon);
+    }
+
+    public void BeginReplace()
+    {
+        SearchFlyout.IsReplaceMode = true;
+        FlyoutBase.ShowAttachedFlyout(OutputLexicon);
+    }
 
     public void SelectOutputTab(string tabIndexString)
     {

@@ -3,7 +3,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:uc="using:Transmute.Desktop.Views"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:m="using:Transmute.Desktop.Models"
              xmlns:vm="using:Transmute.Desktop.ViewModels"
              xmlns:te="using:Transmute.Engine"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="600"
@@ -14,6 +13,11 @@
     <Design.DataContext>
         <vm:OutputPaneViewModel/>
     </Design.DataContext>
+
+    <UserControl.KeyBindings>
+        <KeyBinding Command="{Binding #OutputPanel.BeginSearch}" Gesture="{OnPlatform Ctrl+F, macOS=Cmd+F}" />
+        <KeyBinding Command="{Binding #OutputPanel.BeginReplace}" Gesture="{OnPlatform Ctrl+H, macOS=Alt+Cmd+F}" />
+    </UserControl.KeyBindings>
 
     <DockPanel Margin="10 0 0 0">
 		<TabStrip Name="TabStrip" DockPanel.Dock="Top">
@@ -33,13 +37,18 @@
                      IsReadOnly="True"
                      ScrollViewer.HorizontalScrollBarVisibility="{Binding HorizontalScrollBarVisibility}"
                      ClearSelectionOnLostFocus="False"
-                     Text="{Binding OutputLexicon}" />
+                     Text="{Binding OutputLexicon}">
+                <FlyoutBase.AttachedFlyout>
+                    <Flyout Placement="AnchorAndGravity" PlacementAnchor="Top" PlacementGravity="Right">
+                        <uc:SearchFlyout Name="SearchFlyout" DataContext="{Binding OutputLexicon}" />
+                    </Flyout>
+                </FlyoutBase.AttachedFlyout>
+            </TextBox>
                         
             <DockPanel IsVisible="{Binding ShowLexiconChanges}"
-                       Margin="10">
+                       VerticalSpacing="10" Margin="10">
 				<ComboBox Name="SelectedOutputWord"
                           DockPanel.Dock="Top"
-                          Margin="0 0 0 10"
                           IsTextSearchEnabled="True"
                           ItemsSource="{Binding LexiconChangeList}"
                           DisplayMemberBinding="{Binding Header}"
@@ -47,7 +56,6 @@
                 <DataGrid DockPanel.Dock="Bottom"
                           Name="LexiconChangesGrid"
                           RowBackground="Transparent"
-                          Margin="10"
                           IsReadOnly="True"
                           CanUserReorderColumns="True"
                           CanUserResizeColumns="True"

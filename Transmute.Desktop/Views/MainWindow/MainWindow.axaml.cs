@@ -126,6 +126,40 @@ namespace Transmute.Desktop.Views
 
         public void Paste() => RulesPane.Rules.Paste();
 
+        public void Find()
+        {
+            if (_focusedEditor == RulesPane.Rules)
+            {
+                RulesPane.Rules.SearchPanel.IsReplaceMode = false;
+                RulesPane.Rules.SearchPanel.Open();
+            }
+            else if (_focusedEditor == InputPane.InputLexicon)
+            {
+                InputPane.BeginSearch();
+            }
+            else if (_focusedEditor == OutputPane.OutputLexicon)
+            {
+                OutputPane.BeginSearch();
+            }
+        }
+
+        public void Replace()
+        {
+            if (_focusedEditor == RulesPane.Rules)
+            {
+                RulesPane.Rules.SearchPanel.IsReplaceMode = true;
+                RulesPane.Rules.SearchPanel.Open();
+            }
+            else if (_focusedEditor == InputPane.InputLexicon)
+            {
+                InputPane.BeginReplace();
+            }
+            else if (_focusedEditor == OutputPane.OutputLexicon)
+            {
+                OutputPane.BeginReplace();
+            }
+        }
+
         public void OpenHelp()
         {
             if (_helpBrowser != null)

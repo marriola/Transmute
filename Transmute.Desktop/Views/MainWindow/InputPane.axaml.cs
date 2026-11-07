@@ -4,6 +4,7 @@
 // License:     MIT
 
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
@@ -11,6 +12,7 @@ using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
 using MsBox.Avalonia;
 using MsBox.Avalonia.Enums;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -29,14 +31,26 @@ public partial class InputPane : UserControl
         new FilePickerFileType("Any") { Patterns = [ "*.*" ] }
     ];
 
+    public InputPaneViewModel ViewModel => (InputPaneViewModel)DataContext;
+
+    private MainWindow MainWindow => this.FindAncestorOfType<MainWindow>()!;
+
     public InputPane()
     {
         InitializeComponent();
     }
 
-    public InputPaneViewModel ViewModel => (InputPaneViewModel)DataContext;
+    public void BeginSearch()
+    {
+        SearchFlyout.IsReplaceMode = false;
+        FlyoutBase.ShowAttachedFlyout(InputLexicon);
+    }
 
-    private MainWindow MainWindow => this.FindAncestorOfType<MainWindow>()!;
+    public void BeginReplace()
+    {
+        SearchFlyout.IsReplaceMode = true;
+        FlyoutBase.ShowAttachedFlyout(InputLexicon);
+    }
 
     public async Task NewLexicon()
     {

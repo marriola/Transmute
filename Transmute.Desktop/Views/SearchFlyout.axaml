@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Transmute.Desktop.ViewModels"
+             xmlns:i="https://github.com/projektanker/icons.avalonia"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="600"
+             x:DataType="vm:InputPaneViewModel"
+             x:Name="Flyout"
+             x:Class="Transmute.Desktop.Views.SearchFlyout">
+    <StackPanel Orientation="Vertical">
+        <StackPanel Orientation="Horizontal">
+            <Button Name="btnBeginReplace"
+                    IsEnabled="{Binding #Flyout.IsReplaceEnabled}"
+                    Content="▸" ToolTip.Tip="Replace"
+                    Click="BeginReplace_Click" />
+            <Button Name="btnCancelReplace"
+                    IsVisible="false"
+                    Content="▾" ToolTip.Tip="Cancel Replace"
+                    Click="CancelReplace_Click" />
+            <TextBox Name="SearchText"
+                     Width="100"
+                     KeyDown="SearchText_KeyDown" />
+            <Button Content="↑"
+                    Click="SearchBackward_Click"
+                    ToolTip.Tip="Find Previous" />
+            <Button Content="↓"
+                    Click="SearchForward_Click"
+                    ToolTip.Tip="Find Next" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" IsVisible="false" Name="ReplaceTextPanel">
+            <Button Content="▸"
+                    IsEnabled="false"
+                    Foreground="{DynamicResource ThemeBorderLowColor}" />
+            <TextBox Name="ReplaceText"
+                     Width="100"
+                     KeyDown="ReplaceText_KeyDown" />
+            <Button i:Attached.Icon="fa-solid fa-file"
+                    Click="Replace_Click"
+                    ToolTip.Tip="{OnPlatform Replace (Enter), macOS=Replace (⏎)}" />
+            <Button i:Attached.Icon="fa-solid fa-copy"
+                    Click="ReplaceAll_Click"
+                    ToolTip.Tip="{OnPlatform Replace All (Shift-Enter), macOS=Replace All (⇧⏎)}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

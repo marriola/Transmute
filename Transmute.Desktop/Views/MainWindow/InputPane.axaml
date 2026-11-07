@@ -3,13 +3,20 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Transmute.Desktop.ViewModels"
+             xmlns:uc="using:Transmute.Desktop.Views"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="600"
              x:DataType="vm:InputPaneViewModel"
+             x:Name="Pane"
              x:Class="Transmute.Desktop.Views.InputPane">
     
     <Design.DataContext>
         <vm:MainWindowViewModel/>
     </Design.DataContext>
+
+    <UserControl.KeyBindings>
+        <KeyBinding Command="{Binding #Pane.BeginSearch}" Gesture="{OnPlatform Ctrl+F, macOS=Cmd+F}" />
+        <KeyBinding Command="{Binding #Pane.BeginReplace}" Gesture="{OnPlatform Ctrl+H, macOS=Alt+Cmd+F}" />
+    </UserControl.KeyBindings>
 
     <DockPanel Margin="10 0 10 0">
 		<TabStrip Name="TabStrip" DockPanel.Dock="Top">
@@ -26,7 +33,13 @@
                      ClearSelectionOnLostFocus="False"
                      UndoLimit="1000"
                      TextChanged="Lexicon_TextChanged"
-                     Text="{Binding InputLexicon}" />
+                     Text="{Binding InputLexicon}">
+                <FlyoutBase.AttachedFlyout>
+                    <Flyout Placement="AnchorAndGravity" PlacementAnchor="Top" PlacementGravity="Right">
+                        <uc:SearchFlyout Name="SearchFlyout" DataContext="{Binding InputLexicon}" />
+                    </Flyout>
+                </FlyoutBase.AttachedFlyout>
+            </TextBox>
         </Panel>
     </DockPanel>
 </UserControl>
