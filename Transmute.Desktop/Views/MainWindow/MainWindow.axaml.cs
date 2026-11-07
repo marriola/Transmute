@@ -6,9 +6,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -45,15 +43,11 @@ namespace Transmute.Desktop.Views
 
         private Control? _focusedEditor = null;
 
-        private bool _isRulesPaneResizing = false;
-
         private WindowState _oldWindowState;
-
-        private (double rulesPane, double inputPane, double outputPane) _paneWidthPercentages = (0, 0, 0);
 
         internal bool ShowNativeMenu => RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
 
-        private MainWindowViewModel ViewModel => DataContext as MainWindowViewModel;
+        internal MainWindowViewModel ViewModel => DataContext as MainWindowViewModel;
 
         private ColumnDefinition RulesPaneColumn => LayoutGrid.ColumnDefinitions[0];
 
@@ -72,11 +66,6 @@ namespace Transmute.Desktop.Views
                 return;
             }
 
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                IpaSilFix.IsVisible = false;
-            }
-            
             if (_configurationService.Configuration.RulesPaneWidth is double rulesPaneWidth)
             {
                 RulesPaneColumn.Width = new GridLength(rulesPaneWidth, GridUnitType.Star);
@@ -552,16 +541,6 @@ namespace Transmute.Desktop.Views
         {
             _configurationService.Configuration.WindowX = Position.X;
             _configurationService.Configuration.WindowY = Position.Y;
-        }
-
-        private void RulesPaneSplitter_DragStarted(object? sender, VectorEventArgs e)
-        {
-            _isRulesPaneResizing = true;
-        }
-
-        private void RulesPaneSplitter_DragCompleted(object? sender, VectorEventArgs e)
-        {
-            _isRulesPaneResizing = false;
         }
     }
 }

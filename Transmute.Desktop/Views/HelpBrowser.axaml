@@ -8,7 +8,6 @@
         x:Class="Transmute.Desktop.HelpBrowser"
         Closed="HelpBrowser_Closed"
         Width="800" WindowState="Maximized"
-        Opened="HelpBrowser_Opened"
         Title="Help">
 
     <Window.KeyBindings>

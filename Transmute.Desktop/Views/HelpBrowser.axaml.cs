@@ -50,12 +50,9 @@ public partial class HelpBrowser : Window
         _configuration?.ThemeChange += Configuration_ThemeChanged;
 
         _helpService?.Sections?.ForEach(Sections.Add);
-    }
-
-    private void HelpBrowser_Opened(object? sender, EventArgs e)
-    {
-        SelectedSection.SelectedItem = Sections[0];
         HelpContent.Source = new Uri(GetSectionFullPath(Sections[0].Path));
+
+        SelectedSection.SelectedItem = Sections[0];
     }
 
     private void HelpBrowser_Closed(object? sender, EventArgs e)
