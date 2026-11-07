@@ -101,28 +101,31 @@
             <NativeMenuItem Header="File">
 				<NativeMenu>
 			        <NativeMenuItem Header="New Rules" Command="{Binding #Window.NewRules}" Gesture="Cmd+N" />
-                    <NativeMenuItem Header="Open _Rules…" Command="{Binding #Window.OpenRules}" CommandParameter="{Binding #Window}" Gesture="Cmd+O" />
-                    <NativeMenuItem Header="Save _Rules" Command="{Binding #Window.SaveRules}" Gesture="Cmd+S" />
-                    <NativeMenuItem Header="Save _Rules As…" Command="{Binding #Window.SaveRulesAs}" />
+                    <NativeMenuItem Header="Open Rules…" Command="{Binding #Window.OpenRules}" CommandParameter="{Binding #Window}" Gesture="Cmd+O" />
+                    <NativeMenuItem Header="Save Rules" Command="{Binding #Window.SaveRules}" Gesture="Cmd+S" />
+                    <NativeMenuItem Header="Save Rules As…" Command="{Binding #Window.SaveRulesAs}" />
                     <NativeMenuItemSeparator Header="-" />
 			        <NativeMenuItem Header="New Lexicon" Command="{Binding #Window.NewLexicon}" Gesture="Cmd+Shift+N" />
-			        <NativeMenuItem Header="Open _Lexicon…" Command="{Binding #Window.OpenLexicon}" Gesture="Cmd+Shift+O" />
-			        <NativeMenuItem Header="Save _Lexicon" Command="{Binding #Window.SaveLexicon}" Gesture="Cmd+Shift+S" />
-			        <NativeMenuItem Header="Save _Lexicon As…" Command="{Binding #Window.SaveLexiconAs}" />
+			        <NativeMenuItem Header="Open Lexicon…" Command="{Binding #Window.OpenLexicon}" Gesture="Cmd+Shift+O" />
+			        <NativeMenuItem Header="Save Lexicon" Command="{Binding #Window.SaveLexicon}" Gesture="Cmd+Shift+S" />
+			        <NativeMenuItem Header="Save Lexicon As…" Command="{Binding #Window.SaveLexiconAs}" />
                     <NativeMenuItem Header="Save Results…" Command="{Binding #Window.SaveOutputLexicon}" Gesture="Cmd+Alt+Shift+S" />
                     <NativeMenuItemSeparator Header="-" />
-                    <NativeMenuItem Header="_Quit Transmute" Gesture="Cmd+Q" Command="{Binding #Window.Exit}" />
+                    <NativeMenuItem Header="Quit Transmute" Gesture="Cmd+Q" Command="{Binding #Window.Exit}" />
                 </NativeMenu>
             </NativeMenuItem>
-            <NativeMenuItem Header="_Edit">
+            <NativeMenuItem Header="Edit">
                 <NativeMenu>
-				    <NativeMenuItem Header="_Cut" Command="{Binding #Window.Cut}" Gesture="Cmd+X" />
-				    <NativeMenuItem Header="_Copy" Command="{Binding #Window.Copy}" Gesture="Cmd+C" />
-				    <NativeMenuItem Header="_Paste" Command="{Binding #Window.Paste}" Gesture="Cmd+V" />
+				    <NativeMenuItem Header="Cut" Command="{Binding #Window.Cut}" Gesture="Cmd+X" />
+				    <NativeMenuItem Header="Copy" Command="{Binding #Window.Copy}" Gesture="Cmd+C" />
+				    <NativeMenuItem Header="Paste" Command="{Binding #Window.Paste}" Gesture="Cmd+V" />
+                    <NativeMenuItemSeparator Header="-" />
+                    <NativeMenuItem Header="Find" Command="{Binding #Window.Find}" Gesture="Cmd+F" />
+                    <NativeMenuItem Header="Replace" Command="{Binding #Window.Replace}" Gesture="Alt+Cmd+F" />
                     <NativeMenuItemSeparator Header="-" />
                     <NativeMenuItem Header="Apply _Rules" Command="{Binding #Window.ApplyRules}" Gesture="F5" />
-                    <NativeMenuItem Header="_Go to Definition/Changes" Command="{Binding #Window.JumpTo}" Gesture="F12" />
-				    <NativeMenuItem Header="Go to Rule _Line…" Command="{Binding #Window.PromptLine}" Gesture="Cmd+G" />
+                    <NativeMenuItem Header="Go to Definition/Changes" Command="{Binding #Window.JumpTo}" Gesture="F12" />
+				    <NativeMenuItem Header="Go to Rule Line…" Command="{Binding #Window.PromptLine}" Gesture="Cmd+G" />
                 </NativeMenu>
             </NativeMenuItem>
             <NativeMenuItem Header="Window">
@@ -133,7 +136,7 @@
                     <NativeMenuItem Header="Full Screen" Command="{Binding #Window.FullScreen}" Gesture="Cmd+Shift+F" />
                 </NativeMenu>
             </NativeMenuItem>
-            <NativeMenuItem Header="_Help">
+            <NativeMenuItem Header="Help">
                 <NativeMenu>
                     <NativeMenuItem Header="_Help" Click="Help_Clicked_Native" Gesture="F1" />
                 </NativeMenu>
