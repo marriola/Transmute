@@ -6,7 +6,9 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,11 +35,19 @@ public partial class RulesPane : UserControl
 
     private static readonly Regex RE_ERROR_POSITION = LineColumnOffsetRegex();
 
+    private static readonly IBrush DarkModeHyperlinkBrush = new SolidColorBrush(Color.FromRgb(114, 199, 177));
+
+    public RulesPaneViewModel ViewModel => (RulesPaneViewModel)DataContext;
+
+    private MainWindow MainWindow => this.FindAncestorOfType<MainWindow>();
+
     private readonly ConfigurationService _configurationService = App.Current.Services?.GetService<ConfigurationService>()!;
 
-    private bool _dontUpdateNavigationStack = false;
-
     private readonly ErrorService _errorService = App.Current.Services?.GetService<ErrorService>()!;
+
+    private readonly IBrush _defaultHyperlinkBrush;
+
+    private bool _dontUpdateNavigationStack = false;
 
     private readonly List<FilePickerFileType> _ruleFileTypes = [
         new FilePickerFileType("Sound change rule files") { Patterns = [ "*.sc" ] },
@@ -51,6 +61,11 @@ public partial class RulesPane : UserControl
     public RulesPane()
     {
         InitializeComponent();
+
+        _defaultHyperlinkBrush = Rules.TextArea.TextView.LinkTextForegroundBrush;
+        SetHyperlinkColor();
+
+        _configurationService.OSThemeChange += (sender, theme) => SetHyperlinkColor(theme);
 
         Rules.Options.HighlightCurrentLine = true;
         Rules.Options.AllowScrollBelowDocument = false;
@@ -68,9 +83,12 @@ public partial class RulesPane : UserControl
         _navigationListUpdateTimer.Tick += UpdateNavigationList;
     }
 
-    public RulesPaneViewModel ViewModel => (RulesPaneViewModel)DataContext;
-
-    private MainWindow MainWindow => this.FindAncestorOfType<MainWindow>();
+    private void SetHyperlinkColor(ThemeVariant? themeVariant = null)
+    {
+        Rules.TextArea.TextView.LinkTextForegroundBrush = (themeVariant ?? _configurationService.Configuration.ThemeVariant) == ThemeVariant.Light
+            ? _defaultHyperlinkBrush
+            : DarkModeHyperlinkBrush;
+    }
 
     public void SetWordWrap(bool wordWrap)
     {

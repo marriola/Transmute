@@ -3,6 +3,7 @@
 // Copyright:   (c) 2026 Matt Arriola
 // License:     MIT
 
+using Avalonia;
 using Avalonia.Styling;
 using System;
 using System.IO;
@@ -27,6 +28,8 @@ namespace Transmute.Desktop.Services
 
         public event ThemeChangeEventHandler ThemeChange;
 
+        public event ThemeChangeEventHandler OSThemeChange;
+
         public Configuration Configuration { get; private set; } = new Configuration
         {
             SilIpaFix = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
@@ -46,13 +49,18 @@ namespace Transmute.Desktop.Services
             else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             {
                 ConfigurationDirectory = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "com.mattarriola.transmute.desktop");
-                InitialDirectory = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Transmute");
+                InitialDirectory = "/Users/Shared/Transmute";
             }
             else if (!string.IsNullOrEmpty(Environment.ProcessPath))
             {
                 ConfigurationDirectory = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "transmute.desktop");
                 InitialDirectory = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "transmute");
             }
+
+            App.Current.GetObservable(App.ActualThemeVariantProperty).Subscribe(themeVariant =>
+            {
+                OSThemeChange?.Invoke(this, themeVariant);                
+            });
 
             Load();
         }
