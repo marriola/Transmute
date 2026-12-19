@@ -50,27 +50,27 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "bin\Release\net10.0\publish\win-x64\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\Release\net10.0\publish\win-x64\av_libglesv2.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\Release\net10.0\publish\win-x64\libHarfBuzzSharp.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\Release\net10.0\publish\win-x64\libonigwrap.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\Release\net10.0\publish\win-x64\libSkiaSharp.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "sample\ipa\1. pie.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\ipa\1. protogermanic.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\ipa\2. protogermanic.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\ipa\2. westgermanic.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\ipa\3. westgermanic.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\ipa\3. oldenglish.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\ipa\sindarin.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\ipa\sindarin.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
-Source: "sample\x-sampa\1. pie.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
-Source: "sample\x-sampa\1. protogermanic.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
-Source: "sample\x-sampa\2. protogermanic.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
-Source: "sample\x-sampa\2. westgermanic.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
-Source: "sample\x-sampa\3. westgermanic.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
-Source: "sample\x-sampa\3. oldenglish.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
-Source: "sample\x-sampa\sindarin.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
-Source: "sample\x-sampa\sindarin.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\bin\Release\net10.0\publish\win-x64\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Transmute.Desktop\bin\Release\net10.0\publish\win-x64\av_libglesv2.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Transmute.Desktop\bin\Release\net10.0\publish\win-x64\libHarfBuzzSharp.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Transmute.Desktop\bin\Release\net10.0\publish\win-x64\libonigwrap.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Transmute.Desktop\bin\Release\net10.0\publish\win-x64\libSkiaSharp.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\1. pie.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\1. protogermanic.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\2. protogermanic.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\2. westgermanic.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\3. westgermanic.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\3. oldenglish.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\sindarin.sc"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\ipa\sindarin.txt"; DestDir: "{userdocs}\Transmute\sample\ipa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\1. pie.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\1. protogermanic.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\2. protogermanic.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\2. westgermanic.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\3. westgermanic.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\3. oldenglish.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\sindarin.sc"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
+Source: "Transmute.Desktop\sample\x-sampa\sindarin.txt"; DestDir: "{userdocs}\Transmute\sample\x-sampa"; Flags: ignoreversion
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files.
 
 [Registry]
