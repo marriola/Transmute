@@ -59,5 +59,15 @@ namespace Transmute.Desktop.Properties {
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized resource of type string.
+        /// </summary>
+        internal static string KeyCompositions {
+            get {
+                object obj = ResourceManager.GetObject("KeyCompositions", resourceCulture);
+                return ((string)(obj));
+            }
+        }
     }
 }
