@@ -4,6 +4,7 @@
 // License:     MIT
 
 using Avalonia.Controls.Primitives;
+using CommunityToolkit.Mvvm.ComponentModel;
 using System.Threading.Tasks;
 using Transmute.Desktop.Models;
 using Transmute.Desktop.Services;
@@ -34,6 +35,17 @@ namespace Transmute.Desktop.ViewModels
         public InputPaneViewModel InputPaneViewModel { get; set; } = new();
 
         public OutputPaneViewModel OutputPaneViewModel { get; set; } = new();
+
+        /// <summary>
+        /// Indicates whether IPA input is enabled.
+        /// </summary>
+        [ObservableProperty]
+        public partial bool IsIpaInputEnabled { get; set; } = true;
+
+        /// <summary>
+        /// The old value of IsIpaInputEnabled, saved when switching to X-SAMPA mode.
+        /// </summary>
+        public bool WasIpaInputEnabled = true;
 
         public Configuration Configuration => _configurationService.Configuration;
 

@@ -290,6 +290,25 @@ namespace Transmute.Desktop.Views
             await OutputPane.SaveOutputLexicon();
         }
 
+        public async void UpdateToggleButton(object? sender, SelectionChangedEventArgs e)
+        {
+            ViewModel.RulesPaneViewModel.IsIpaInputEnabled = ViewModel.RulesPaneViewModel.InputFormat == Engine.InputFormat.IPA;
+            
+            if (ViewModel.RulesPaneViewModel.IsIpaInputEnabled)
+            {
+                ViewModel.IsIpaInputEnabled = ViewModel.WasIpaInputEnabled;
+                _configurationService.Configuration.IpaInput = ViewModel.WasIpaInputEnabled;
+            }
+            else
+            {
+                ViewModel.WasIpaInputEnabled = ViewModel.IsIpaInputEnabled;
+                ViewModel.IsIpaInputEnabled = false;
+                _configurationService.Configuration.IpaInput = false;
+            }
+
+            _focusedEditor.Focus();
+        }
+
         public async Task ToggleChangeMarker(ChangeMarker changeMarker)
         {
             _configurationService.Configuration.ChangeMarker = changeMarker;
@@ -322,6 +341,12 @@ namespace Transmute.Desktop.Views
         {
             _configurationService.Configuration.WordWrap = !_configurationService.Configuration.WordWrap;
             RulesPane.SetWordWrap(_configurationService.Configuration.WordWrap);
+        }
+
+        public void ToggleIpaInput()
+        {
+            _configurationService.Configuration.IpaInput = !_configurationService.Configuration.IpaInput;
+            ViewModel.IsIpaInputEnabled = _configurationService.Configuration.IpaInput;
         }
 
         public void Minimize()
@@ -373,6 +398,7 @@ namespace Transmute.Desktop.Views
                 return;
             }
 
+            ViewModel.IsIpaInputEnabled = _configurationService.Configuration.IpaInput;
             ViewModel.RulesPaneViewModel.IpaFix = _configurationService.Configuration.SilIpaFix;
 
             _resizeTimer.Tick += (sender, e) =>

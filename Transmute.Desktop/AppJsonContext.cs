@@ -15,5 +15,6 @@ namespace Transmute.Desktop
     [JsonSerializable(typeof(HelpAction))]
     [JsonSerializable(typeof(HighlightHeadingAction))]
     [JsonSerializable(typeof(LoadSampleAction))]
+    [JsonSerializable(typeof(Dictionary<string, string>))]
     internal partial class AppJsonContext : JsonSerializerContext { }
 }

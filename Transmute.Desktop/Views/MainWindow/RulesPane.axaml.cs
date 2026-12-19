@@ -77,6 +77,7 @@ public partial class RulesPane : UserControl
             Rules.WordWrap = _configurationService.Configuration.WordWrap;
         }
 
+        Rules.AddIpaComposition();
         Rules.AddHandler(KeyDownEvent, Rules_KeyDown, RoutingStrategies.Tunnel);
         Rules.AddHandler(KeyUpEvent, Rules_KeyUp, RoutingStrategies.Tunnel);
 

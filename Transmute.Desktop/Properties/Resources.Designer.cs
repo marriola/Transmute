@@ -59,15 +59,5 @@ namespace Transmute.Desktop.Properties {
                 resourceCulture = value;
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] transmute {
-            get {
-                object obj = ResourceManager.GetObject("transmute", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
     }
 }

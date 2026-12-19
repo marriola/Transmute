@@ -21,13 +21,13 @@
     </Design.DataContext>
 
     <Window.Styles>
-        <Style Selector="StackPanel.toolbar Button">
+        <Style Selector="StackPanel.toolbar Button, StackPanel.toolbar ToggleButton">
             <Setter Property="BorderThickness" Value="0" />
 			<Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="3" />
             <Setter Property="FontSize" Value="16" />
         </Style>
-        <Style Selector="StackPanel.toolbar Button:pointerover">
+        <Style Selector="StackPanel.toolbar Button:pointerover,StackPanel.toolbar ToggleButton:pointerover">
             <Setter Property="BorderThickness" Value="0" />
 			<Setter Property="Background" Value="{DynamicResource ThemeBorderLowColor}" />
         </Style>
@@ -84,6 +84,7 @@
         <KeyBinding Command="{Binding #Window.PromptLine}" Gesture="{OnPlatform Ctrl+G, macOS=Cmd+G}" />
         <KeyBinding Command="{Binding #Window.JumpTo}" Gesture="F12" />
         <KeyBinding Command="{Binding #Window.ApplyRules}" Gesture="F5" />
+        <KeyBinding Command="{Binding #Window.ToggleIpaInput}" Gesture="{OnPlatform Ctrl+I, macOS=Cmd+I}" />
 
         <KeyBinding Command="{Binding #Window.SelectRuleTab}" CommandParameter="0" Gesture="Alt+R" />
         <KeyBinding Command="{Binding #Window.SelectRuleTab}" CommandParameter="1" Gesture="Alt+T" />
@@ -218,7 +219,8 @@
             <Button Command="{Binding #Window.NewRules}" i:Attached.Icon="fa-regular fa-file" ToolTip.Tip="{OnPlatform New Rules (Ctrl+N), macOS=New Rules (⌘N)}" />
             <Button Command="{Binding #Window.OpenRules}" i:Attached.Icon="fa-regular fa-folder-open" ToolTip.Tip="{OnPlatform Open Rules (Ctrl+O), macOS=Open Rules (⌘O)}" />
             <Button Command="{Binding #Window.SaveRules}" i:Attached.Icon="fa-regular fa-floppy-disk" ToolTip.Tip="{OnPlatform Save Rules (Ctrl+S), macOS=Save Rules (⌘S)}" />
-            <ComboBox SelectedItem="{Binding RulesPaneViewModel.InputFormat}" ItemsSource="{Binding InputFormats}" ToolTip.Tip="Rules File Format" Width="90" />
+            <ComboBox SelectedItem="{Binding RulesPaneViewModel.InputFormat}" ItemsSource="{Binding InputFormats}" ToolTip.Tip="Rules File Format" Width="90" SelectionChanged="UpdateToggleButton" />
+            <ToggleButton IsChecked="{Binding IsIpaInputEnabled}" i:Attached.Icon="fa-solid fa-language" ToolTip.Tip="{OnPlatform Toggle IPA Input (Ctrl+I), macOS=Toggle IPA Input (⌘I)}}" IsEnabled="{Binding RulesPaneViewModel.IsIpaInputEnabled}" />
 
             <Line Classes="separator" />
 

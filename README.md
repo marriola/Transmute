@@ -19,33 +19,295 @@ Try out the last step in the [browser demo](https://marriola.github.io/transmute
 
 ## Keyboard shortcuts
 
-| Shortcut          | Function                                                                        |
-|-------------------|---------------------------------------------------------------------------------|
-| F1                | Open help                                                                       |
-| Alt+Left          | Go back                                                                         |
-| Alt+Right         | Go forward                                                                      |
-| Ctrl+L            | Open navigation list                                                            |
-| Ctrl+N            | New rules                                                                       |
-| Ctrl+O            | Open rules                                                                      |
-| Ctrl+S            | Save rules                                                                      |
-| Ctrl+Shift+N      | New lexicon                                                                     |
-| Ctrl+Shift+O      | Open lexicon                                                                    |
-| Ctrl+Shift+S      | Save lexicon                                                                    |
-| Ctrl+Alt+Shift+S  | Save transformation results                                                     |
-| F5                | Apply rules                                                                     |
-| Ctrl+G            | Go to line                                                                      |
-| F12               | Go to the definition in the rules pane, go to the changes in the lexicon panes. |
-| Alt+R             | Select rules tab                                                                |
-| Alt+T             | Select transition tables tab                                                    |
-| Alt+L             | Select lexicon tab                                                              |
-| Alt+Shift+R       | Select results tab                                                              |
-| Alt+C             | Select changes tab                                                              |
+| Shortcut          | macOS shortcut | Function                                                                        |
+|-------------------|----------------|---------------------------------------------------------------------------------|
+| F1                |                | Open help                                                                       |
+| Alt+Left          | ⌘\[            | Go back                                                                         |
+| Alt+Right         | ⌘]             | Go forward                                                                      |
+| Ctrl+L            | ⌘L             | Open navigation list                                                            |
+| Ctrl+N            | ⌘N             | New rules                                                                       |
+| Ctrl+O            | ⌘O             | Open rules                                                                      |
+| Ctrl+S            | ⌘S             | Save rules                                                                      |
+| Ctrl+Shift+N      | ⇧⌘N            | New lexicon                                                                     |
+| Ctrl+Shift+O      | ⇧⌘O            | Open lexicon                                                                    |
+| Ctrl+Shift+S      | ⇧⌘S            | Save lexicon                                                                    |
+| Ctrl+Alt+Shift+S  | ⇧⌥⌘S           | Save transformation results                                                     |
+| F5                |                | Apply rules                                                                     |
+| Ctrl+G            | ⌘G             | Go to line                                                                      |
+| F12               |                | Go to the definition in the rules pane, go to the changes in the lexicon panes. |
+| Alt+R             | ⌥R             | Select rules tab                                                                |
+| Alt+T             | ⌥T             | Select transition tables tab                                                    |
+| Alt+L             | ⌥L             | Select lexicon tab                                                              |
+| Alt+Shift+R       | ⇧⌥R            | Select results tab                                                              |
+| Alt+C             | ⌥C             | Select changes tab                                                              |
 
-## Performance
+## Special characters
 
-Although written in a functional style, Transmute is reasonably fast on good hardware. Using the 67 rules in `protogermanic.sc` in the `samples/ipa` folder on a quad-core Intel Core i5-6500T, rules compile in ~5 ms on average with Native AOT. Using the sample `pie.txt` lexicon, each word takes ~1 millisecond on average to process all the rules with syllable detection.
+IPA symbols can be entered anywhere in the application using special key combinations. You can toggle them using the Toggle IPA Input button on the toolbar (Ctrl+I/⌘I).
 
-Because X-SAMPA rules have to create and process about 50% more states for every diacritic and extended character, they don't perform as well as IPA rules. Depending on the target platform, the X-SAMPA version of `protogermanic.sc` compiles 40-50% slower than the IPA version. Once compiled, X-SAMPA rules perform nearly as well as IPA rules.
+| Sequence | Symbol |
+|----------|--------|
+| a<       | æ      |
+| a>       | ɐ      |
+| a>^      | ᵄ      |
+| a=       | ɑ      |
+| A>       | ᴂ      |
+| A>^      | ᵆ      |
+| b>       | ɓ      |
+| b=       | β      |
+| b=^      | ᵝ      |
+| B=       | ʙ      |
+| c<       | ɕ      |
+| c<^      | ᶝ      |
+| c>       | ƈ      |
+| c=       | ç      |
+| d<       | ɖ      |
+| d>       | ɗ      |
+| d=       | ð      |
+| d=^      | ᶞ      |
+| e<       | ɛ      |
+| e<^      | ᵋ      |
+| e>       | ɜ      |
+| e>^      | ᶟ      |
+| e=       | ə      |
+| e=^      | ᵊ      |
+| E<       | œ      |
+| E<^      | ꟹ     |
+| E>       | ɶ      |
+| E=       | ɘ      |
+| f=       | ɸ      |
+| f=^      | ᶲ      |
+| g<       | ɡ      |
+| g<^      | ᶢ      |
+| g>       | ɠ      |
+| g=       | ɣ      |
+| g=^      | ˠ      |
+| G>       | ʛ      |
+| G=       | ɢ      |
+| h>       | ħ      |
+| h<       | ɦ      |
+| h<^      | ʱ      |
+| h=       | ɥ      |
+| h=^      | ᶣ      |
+| H>       | ɧ      |
+| H=       | ʜ      |
+| i=       | ɪ      |
+| i=^      | ᶦ      |
+| I<       | ᵻ      |
+| I<^      | ᶧ      |
+| I>       | ᵼ      |
+| I=       | ɨ      |
+| I=^      | ᶤ      |
+| j<       | ʝ      |
+| j<^      | ᶨ      |
+| j>       | ʄ      |
+| j=       | ɟ      |
+| k>       | ƙ      |
+| l<       | ɭ      |
+| l<^      | ᶩ      |
+| l>       | ɮ      |
+| l=       | ɬ      |
+| l\~\~    | ɫ      |
+| L<       | ʎ      |
+| L>       | ɺ      |
+| L=       | ʟ      |
+| L=^      | ᶫ      |
+| m>       | ɱ      |
+| m>^      | ᶬ      |
+| n<       | ɳ      |
+| n<^      | ᶯ      |
+| n>       | ŋ      |
+| n>^      | ᵑ      |
+| n=       | ɲ      |
+| n=^      | ᶮ      |
+| N=       | ɴ      |
+| N=^      | ᶰ      |
+| o<       | ɔ      |
+| o<^      | ᵓ      |
+| o>       | ø      |
+| o=       | ɒ      |
+| o=^      | ᶛ      |
+| O<       | ɞ      |
+| O>       | ɤ      |
+| O=       | ɵ      |
+| O=^      | ᶱ      |
+| p>       | ƥ      |
+| p=       | ʘ      |
+| q>       | ʠ      |
+| r<       | ɽ      |
+| r>       | ɾ      |
+| r=       | ɹ      |
+| r=^      | ʴ      |
+| R<       | ɻ      |
+| R<^      | ʵ      |
+| R>       | ʁ      |
+| R>^      | ʶ      |
+| R=       | ʀ      |
+| s<       | ʂ      |
+| s<^      | ᶳ      |
+| s>       | σ      |
+| s=       | ʃ      |
+| s=^      | ᶴ      |
+| S=       | ᶘ      |
+| t<       | ʈ      |
+| t>       | ƭ      |
+| t=       | θ      |
+| t=^      | ᶿ      |
+| u<       | ʊ      |
+| u<^      | ᶷ      |
+| u>       | ʌ      |
+| u=       | ɯ      |
+| u=^      | ᵚ      |
+| U>       | ᵾ      |
+| U=       | ʉ      |
+| U=^      | ᶶ      |
+| v<       | ⱱ      |
+| v=       | ʋ      |
+| v=^      | ᶹ      |
+| w<       | ⱳ      |
+| w>       | ɰ      |
+| w>^      | ᶭ      |
+| w=       | ʍ      |
+| x=       | χ      |
+| x=^      | ᵡ      |
+| y<       | ɥ      |
+| y<^      | ᶣ      |
+| y=       | ʏ      |
+| z<       | ʐ      |
+| z<^      | ᶼ      |
+| z>       | ʑ      |
+| z>^      | ᶽ      |
+| z=       | ʒ      |
+| z=^      | ᶾ      |
+| Z=       | ᶚ      |
+| !<       | ǀ      |
+| !>       | ǁ      |
+| !=       | ǂ      |
+| ?<       | ʕ      |
+| ?<^      | ˤ      |
+| ?=       | ʔ      |
+| ?=^      | ˀ      |
+| a^       | ᵃ      |
+| b^       | ᵇ      |
+| c^       | ᶜ      |
+| d^       | ᵈ      |
+| e^       | ᵉ      |
+| f^       | ᶠ      |
+| g^       | ᵍ      |
+| h^       | ʰ      |
+| i^       | ⁱ      |
+| j^       | ʲ      |
+| k^       | ᵏ      |
+| l^       | ˡ      |
+| m^       | ᵐ      |
+| n^       | ⁿ      |
+| o^       | ᵒ      |
+| p^       | ᵖ      |
+| r^       | ʳ      |
+| s^       | ˢ      |
+| t^       | ᵗ      |
+| u^       | ᵘ      |
+| v^       | ᵛ      |
+| w^       | ʷ      |
+| x^       | ˣ      |
+| y^       | ʸ      |
+| z^       | ᶻ      |
+| 1^       | ¹      |
+| 2^       | ²      |
+| 3^       | ³      |
+| 4^       | ⁴      |
+| 5^       | ⁵      |
+| 6^       | ⁶      |
+| 7^       | ⁷      |
+| 8^       | ⁸      |
+| 9^       | ⁹      |
+| 0^       | ⁰      |
+| 1_       | ₁      |
+| 2_       | ₂      |
+| 3_       | ₃      |
+| 4_       | ₄      |
+| 5_       | ₅      |
+| 6_       | ₆      |
+| 7_       | ₇      |
+| 8_       | ₈      |
+| 9_       | ₉      |
+| 0_       | ₀      |
+| =>       | →      |
+| 0=       | ∅      |
+| 0>       | ◌      |
+| .<       | |      |
+| .=       | ‖      |
+| #=       | ‿      |
+| a\|      | α      |
+| A\|      | ᴀ      |
+| z\|      | ɿ      |
+| Z\|      | ʅ      |
+| y\|      | ʮ      |
+| Y\|      | ʯ      |
+| u\|      | ɷ      |
+| E\|      | ᴇ      |
+| e\|      | ʚ      |
+| :        | ː      |
+| ::       | ˑ      |
+| :::      | ːː     |
+| {        | ◌̪      |
+| $        | ◌̩      |
+| %        | ◌̥      |
+| __       | ◌̠      |
+| +        | ◌̟      |
+| ~        | ◌̃      |
+| -^       | ⁻      |
+| }        | ˈ      |
+| }}       | ˌ      |
+| #<       | ꜜ      |
+| #<<      | ↗      |
+| #>       | ꜛ      |
+| #>>      | ↘      |
+| #!       | ꜞ      |
+| ##!      | ꜟ      |
+| !^       | ꜝ      |
+| *        | ◌̈      |
+| **       | ◌̽      |
+| ***      | ◌̆      |
+| @        | ◌̊      |
+| @0       | ◌̏      |
+| @1       | ◌̀      |
+| @12      | ◌᷅      |
+| @13      | ◌̌      |
+| @131     | ◌᷈      |
+| @2       | ◌̄      |
+| @21      | ◌᷆      |
+| @23      | ◌᷄      |
+| @3       | ◌́      |
+| @31      | ◌̂      |
+| @313     | ◌᷉      |
+| @32      | ◌᷇      |
+| @4       | ◌̋      |
+| #0       | ˩      |
+| #01      | ˩˨     |
+| #02      | ˩˧     |
+| #03      | ˩˦     |
+| #04      | ˩˥     |
+| #1       | ˨      |
+| #10      | ˨˩     |
+| #12      | ˨˧     |
+| #13      | ˨˦     |
+| #14      | ˨˥     |
+| #2       | ˧      |
+| #20      | ˧˩     |
+| #21      | ˧˨     |
+| #23      | ˧˦     |
+| #24      | ˧˥     |
+| #3       | ˦      |
+| #31      | ˦˨     |
+| #30      | ˦˩     |
+| #32      | ˦˧     |
+| #34      | ˦˥     |
+| #4       | ˥      |
+| #40      | ˥˩     |
+| #41      | ˥˨     |
+| #42      | ˥˧     |
+| #43      | ˥˦     |
 
 ## To do
 

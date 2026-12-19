@@ -29,6 +29,8 @@ namespace Transmute.Desktop.Models
         /// </summary>
         public bool SilIpaFix { get; set; }
 
+        public bool IpaInput { get; set; } = true;
+
         /// <summary>
         /// Rules font
         /// </summary>

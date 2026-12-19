@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Transmute.Desktop.Extensions;
 using Transmute.Desktop.Services;
 using Transmute.Desktop.ViewModels;
 
@@ -38,6 +39,7 @@ public partial class InputPane : UserControl
     public InputPane()
     {
         InitializeComponent();
+        InputLexicon.AddIpaComposition();
     }
 
     public void BeginSearch()

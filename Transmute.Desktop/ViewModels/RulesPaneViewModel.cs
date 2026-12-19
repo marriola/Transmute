@@ -78,6 +78,9 @@ namespace Transmute.Desktop.ViewModels
         [ObservableProperty]
         public partial InputFormat InputFormat { get; set; } = InputFormat.IPA;
 
+        [ObservableProperty]
+        public partial bool IsIpaInputEnabled { get; set; } = true;
+
         public ObservableCollection<RuleLocation> RuleLocations { get; set; } = new();
 
         [ObservableProperty]
@@ -236,6 +239,7 @@ namespace Transmute.Desktop.ViewModels
             Reset();
             RulesPath = path;
             InputFormat = RE_X_SAMPA.IsMatch(text) ? InputFormat.X_SAMPA : InputFormat.IPA;
+            IsIpaInputEnabled = InputFormat == InputFormat.IPA;
             Rules.Text = text;
 
             TransitionTables.Clear();
