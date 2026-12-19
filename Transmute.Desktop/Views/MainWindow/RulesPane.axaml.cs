@@ -4,6 +4,7 @@
 // License:     MIT
 
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -18,6 +19,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Transmute.Desktop.Extensions;
@@ -29,6 +32,10 @@ namespace Transmute.Desktop.Views;
 
 public partial class RulesPane : UserControl
 {
+
+    private static readonly JsonSerializerOptions _jsonSerializerOptions = new() { TypeInfoResolver = AppJsonContext.Default };
+
+    private static readonly Dictionary<string, string> _keyCompositions = JsonSerializer.Deserialize<Dictionary<string, string>>(Properties.Resources.KeyCompositions, _jsonSerializerOptions)!;
 
     [GeneratedRegex(@"line (?<line>\d+), column (?<column>\d+)( \(offset (?<offset>\d+)\))?")]
     private static partial Regex LineColumnOffsetRegex();
@@ -56,7 +63,7 @@ public partial class RulesPane : UserControl
 
     private readonly DispatcherTimer _navigationListUpdateTimer = new() { Interval = TimeSpan.FromMilliseconds(1000) };
 
-    private NavigationEntry _lastNavigationEntry;
+    private NavigationEntry? _lastNavigationEntry = null;
 
     public RulesPane()
     {
@@ -64,7 +71,6 @@ public partial class RulesPane : UserControl
 
         _defaultHyperlinkBrush = Rules.TextArea.TextView.LinkTextForegroundBrush;
         SetHyperlinkColor();
-
         _configurationService.OSThemeChange += (sender, theme) => SetHyperlinkColor(theme);
 
         Rules.Options.HighlightCurrentLine = true;
@@ -89,6 +95,18 @@ public partial class RulesPane : UserControl
         Rules.TextArea.TextView.LinkTextForegroundBrush = (themeVariant ?? _configurationService.Configuration.ThemeVariant) == ThemeVariant.Light
             ? _defaultHyperlinkBrush
             : DarkModeHyperlinkBrush;
+    }
+
+    public void BeginSearch()
+    {
+        SearchFlyout.IsReplaceMode = false;
+        FlyoutBase.ShowAttachedFlyout(Rules);
+    }
+
+    public void BeginReplace()
+    {
+        SearchFlyout.IsReplaceMode = true;
+        FlyoutBase.ShowAttachedFlyout(Rules);
     }
 
     public void SetWordWrap(bool wordWrap)

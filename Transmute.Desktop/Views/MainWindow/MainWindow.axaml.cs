@@ -104,44 +104,54 @@ namespace Transmute.Desktop.Views
             Close();
         }
 
-        public void Cut() => RulesPane.Rules.Cut();
+        public void Undo()
+        {
+            SwitchEditor(
+                tb => tb.Undo(),
+                te => te.Undo());
+        }
+ 
+        public void Redo()
+        {
+            SwitchEditor(
+                tb => tb.Redo(),
+                te => te.Redo());
+        }
+ 
+        public void Cut()
+        {
+            SwitchEditor(
+                tb => tb.Cut(),
+                te => te.Cut());
+        }
 
-        public void Copy() => RulesPane.Rules.Copy();
+        public void Copy()
+        {
+            SwitchEditor(
+                tb => tb.Copy(),
+                te => te.Copy());
+        }
 
-        public void Paste() => RulesPane.Rules.Paste();
+        public void Paste()
+        {
+            SwitchEditor(
+                tb => tb.Paste(),
+                te => te.Paste());
+        }
 
         public void Find()
         {
-            if (_focusedEditor == RulesPane.Rules)
-            {
-                RulesPane.Rules.SearchPanel.IsReplaceMode = false;
-                RulesPane.Rules.SearchPanel.Open();
-            }
-            else if (_focusedEditor == InputPane.InputLexicon)
-            {
-                InputPane.BeginSearch();
-            }
-            else if (_focusedEditor == OutputPane.OutputLexicon)
-            {
-                OutputPane.BeginSearch();
-            }
+            SwitchEditor(
+                tb => InputPane.BeginSearch(),
+                te => RulesPane.BeginSearch(),
+                tb => OutputPane.BeginSearch());
         }
 
         public void Replace()
         {
-            if (_focusedEditor == RulesPane.Rules)
-            {
-                RulesPane.Rules.SearchPanel.IsReplaceMode = true;
-                RulesPane.Rules.SearchPanel.Open();
-            }
-            else if (_focusedEditor == InputPane.InputLexicon)
-            {
-                InputPane.BeginReplace();
-            }
-            else if (_focusedEditor == OutputPane.OutputLexicon)
-            {
-                OutputPane.BeginReplace();
-            }
+            SwitchEditor(
+                tb => RulesPane.BeginReplace(),
+                te => InputPane.BeginReplace());
         }
 
         public void OpenHelp()
@@ -567,6 +577,22 @@ namespace Transmute.Desktop.Views
         {
             _configurationService.Configuration.WindowX = Position.X;
             _configurationService.Configuration.WindowY = Position.Y;
+        }
+
+        private void SwitchEditor(Action<TextBox> inputLexiconFn, Action<AvaloniaEdit.TextEditor> rulesFn, Action<TextBox>? outputLexiconFn = null)
+        {
+            if (_focusedEditor == RulesPane.Rules)
+            {
+                rulesFn(RulesPane.Rules);
+            }
+            else if (_focusedEditor == InputPane.InputLexicon)
+            {
+                inputLexiconFn(InputPane.InputLexicon);
+            }
+            else if (_focusedEditor == OutputPane.OutputLexicon && outputLexiconFn != null)
+            {
+                outputLexiconFn(OutputPane.OutputLexicon);
+            }
         }
     }
 }

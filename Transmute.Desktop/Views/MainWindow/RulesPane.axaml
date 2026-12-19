@@ -5,6 +5,7 @@
              xmlns:local="using:Transmute.Desktop"
              xmlns:models="using:Transmute.Desktop.Models"
              xmlns:vm="using:Transmute.Desktop.ViewModels"
+             xmlns:uc="using:Transmute.Desktop.Views"
              xmlns:ae="using:AvaloniaEdit"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="600"
              x:DataType="vm:RulesPaneViewModel"
@@ -99,7 +100,13 @@
                                PointerPressed="Rules_PointerPressed"
                                TextChanged="Rules_TextChanged"
                                Tapped="Rules_Tapped"
-                               Document="{Binding Rules}" />
+                               Document="{Binding Rules}">
+                    <FlyoutBase.AttachedFlyout>
+                        <Flyout Placement="AnchorAndGravity" PlacementAnchor="Top" PlacementGravity="Right">
+                            <uc:SearchFlyout Name="SearchFlyout" DataContext="{Binding Rules.Text}" />
+                        </Flyout>
+                    </FlyoutBase.AttachedFlyout>
+                </ae:TextEditor>
             </DockPanel>
 
             <DockPanel IsVisible="{Binding ShowTransitionTables}" VerticalSpacing="10">

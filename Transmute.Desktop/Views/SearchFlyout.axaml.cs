@@ -11,6 +11,7 @@ using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Transmute.Desktop.Extensions;
 
 namespace Transmute.Desktop.Views;
 
@@ -54,13 +55,15 @@ public partial class SearchFlyout : UserControl
 
     private bool IsReplaceEnabled { get; set; }
     
-    private TextBox _searchInput;
+    private Control _searchInput;
 
     private int _searchLocation = 0;
 
     public SearchFlyout()
     {
         InitializeComponent();
+        SearchText.AddIpaComposition();
+        ReplaceText.AddIpaComposition();
     }
 
     public void BeginReplace()
@@ -97,7 +100,7 @@ public partial class SearchFlyout : UserControl
     {
         base.OnLoaded(e);
 
-        _searchInput = this.GetVisualParent().FindLogicalAncestorOfType<TextBox>() ?? throw new Exception("Not attached to a TextBox");
+        _searchInput = this.GetVisualParent().FindLogicalAncestorOfType<TextBox>() as Control ?? this.GetVisualParent().FindLogicalAncestorOfType<AvaloniaEdit.TextEditor>();
         IsReplaceEnabled = !_searchInput.IsReadOnly;
 
         if (_searchInput.SelectionStart != _searchInput.SelectionEnd)
@@ -219,8 +222,10 @@ public partial class SearchFlyout : UserControl
             }
             else
             {
+                _searchInput.CaretIndex = _searchLocation;
                 _searchInput.SelectionStart = _searchLocation;
                 _searchInput.SelectionEnd = _searchLocation + SearchText.Text.Length;
+                _searchInput.ScrollToLine(Math.Max(0, _searchInput.LineNumber - 1));
             }
         });
     }
@@ -244,11 +249,16 @@ public partial class SearchFlyout : UserControl
 
         if (replaceAll)
         {
-            SearchModel = SearchModel.Replace(SearchModel[_searchInput.SelectionStart.._searchInput.SelectionEnd], ReplaceText.Text);
+            _searchInput.SelectionStart = 0;
+            _searchInput.SelectionLength = SearchModel.Length;
+            _searchInput.SelectedText = SearchModel.Replace(SearchText.Text, ReplaceText.Text); 
+
+            _searchInput.SelectionLength = 0;
+            _searchInput.CaretIndex = caretIndex;
         }
         else
         {
-            SearchModel = SearchModel[.._searchInput.SelectionStart] + ReplaceText.Text + SearchModel[_searchInput.SelectionEnd..];
+            _searchInput.SelectedText = ReplaceText.Text;
             _searchInput.CaretIndex = caretIndex;
             Search(true);
         }

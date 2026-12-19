@@ -116,6 +116,9 @@
             </NativeMenuItem>
             <NativeMenuItem Header="Edit">
                 <NativeMenu>
+                    <NativeMenuItem Header="Undo" Command="{Binding #Window.Undo}" Gesture="Cmd+Z" />
+                    <NativeMenuItem Header="Redo" Command="{Binding #Window.Redo}" Gesture="Cmd+Shift+Z" />
+                    <NativeMenuItemSeparator Header="-" />
 				    <NativeMenuItem Header="Cut" Command="{Binding #Window.Cut}" Gesture="Cmd+X" />
 				    <NativeMenuItem Header="Copy" Command="{Binding #Window.Copy}" Gesture="Cmd+C" />
 				    <NativeMenuItem Header="Paste" Command="{Binding #Window.Paste}" Gesture="Cmd+V" />
@@ -166,6 +169,9 @@
                 <MenuItem Header="E_xit" InputGesture="Alt+F4" Command="{Binding #Window.Exit}" />
             </MenuItem>
             <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" Command="{Binding #Window.Undo}" InputGesture="Ctrl+Z" />
+                <MenuItem Header="_Redo" Command="{Binding #Window.Redo}" InputGesture="Ctrl+Y" />
+                <Separator />
 				<MenuItem Header="_Cut" Command="{Binding #Window.Cut}" InputGesture="Ctrl+X" />
 				<MenuItem Header="_Copy" Command="{Binding #Window.Copy}" InputGesture="Ctrl+C" />
 				<MenuItem Header="_Paste" Command="{Binding #Window.Paste}" InputGesture="Ctrl+V" />
