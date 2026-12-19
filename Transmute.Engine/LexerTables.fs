@@ -187,13 +187,6 @@ module private LexerTables =
 
               // Label
 
-              // TODO fix the bug where you have to do a rule grouping to be able to write a labeled rule that begins with an optional or alternation
-              // or I may have to think about being more explicit, i.e.
-
-              // set C = (k, p, t)
-              // feature Voiced = (k -> g, p -> b, t -> d)
-              // rule test-rule: (a|e) -> @
-
               makeTransitions (From START) (alphabeticTransitionsTo Q_Label)
               makeTransitions (From Q_Utterance) (alphabeticTransitionsTo Q_Label)
               makeTransitions (From Q_Label) (alphabeticTransitionsTo Q_Label)
