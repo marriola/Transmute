@@ -118,8 +118,6 @@ namespace Transmute.Desktop.Extensions
                 var caretOffset = editor.CaretIndex;
                 var firstKey = _firstKey.GetValueOrDefault(editor) ?? "";
 
-                // why do diacritics stack instead of replacing like they should?
-
                 var underflow = firstKey.Length > caretOffset;
                 var start = Math.Max(0, caretOffset - firstKey.Length);
                 var end = underflow ? firstKey.Length : caretOffset;
