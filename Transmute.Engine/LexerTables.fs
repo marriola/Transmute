@@ -88,7 +88,7 @@ module private LexerTables =
                       seq { 'a'..'z' }
                       seq { '\u0250'..'\u02ff' }
                       "àáâãäèéêëìíîïòóõôöùúûüỳýŷÿ" :> char seq
-                      "æœðøçɸβθχŋ" :> char seq
+                      "æœðøçɸβθχŋħ" :> char seq
                       // Combining diacritics
                       seq { '\u0300'..'\u0341' }
                     ]
